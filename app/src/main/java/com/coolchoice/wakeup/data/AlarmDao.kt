@@ -14,6 +14,9 @@ interface AlarmDao {
     @Query("SELECT COUNT(*) FROM alarms")
     suspend fun count(): Int
 
+    @Query("SELECT * FROM alarms WHERE id = :id")
+    suspend fun getById(id: Long): AlarmEntity?
+
     @Insert
     suspend fun insert(alarm: AlarmEntity): Long
 
